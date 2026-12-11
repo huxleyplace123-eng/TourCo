@@ -204,7 +204,7 @@ export function Packages({ go, addToTrip }) {
           <PackageCard p={featured} featured onOpen={setOpen} />
         </Reveal>
         {/* grid of the rest */}
-        <div className="responsive-card-grid package-grid" style={{ display: "grid", gap: 20, gridTemplateColumns: "repeat(auto-fill,minmax(320px,1fr))", marginTop: 20 }}>
+        <div className="responsive-card-grid package-grid catalog-grid" style={{ display: "grid", gap: 20, gridTemplateColumns: "repeat(auto-fill,minmax(320px,1fr))", marginTop: 20 }}>
           {rest.map((p, i) => (
             <Reveal key={p.id} delay={(i % 2) * 90}>
               <PackageCard p={p} onOpen={setOpen} />

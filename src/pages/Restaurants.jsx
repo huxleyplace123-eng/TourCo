@@ -14,14 +14,14 @@ const REGIONS = ["All", ...Array.from(new Set([...restaurants, ...bars].map((r) 
 function RestaurantCard({ r }) {
   const tico = useTicoSpot(r);
   return (
-    <TiltCard style={{ overflow: "hidden", border: `1px solid ${c.line}`, background: c.white, height: "100%", display: "flex", flexDirection: "column" }} radius={18} max={7}>
+    <TiltCard className="catalog-card" style={{ overflow: "hidden", border: `1px solid ${c.line}`, background: c.white, height: "100%", display: "flex", flexDirection: "column" }} radius={18} max={7}>
       <Photo src={restaurantImage(r)} fallback={grad.sunset} alt={r.name} height={240}
         overlay={<div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(11,26,46,.1) 0%, transparent 40%, rgba(11,26,46,.72) 100%)" }} />}>
         {tico.isPick ? <span style={{ position: "absolute", top: 10, left: 10, zIndex: 2 }}><TicoPick /></span>
           : <span style={{ position: "absolute", top: 10, left: 10, zIndex: 2, ...glass, color: c.gold, padding: "5px 10px", borderRadius: 999, fontSize: 11, fontWeight: 800 }}>{r.best}</span>}
         <span style={{ position: "absolute", bottom: 10, right: 10, zIndex: 2, background: "rgba(11,26,46,.6)", color: "#fff", padding: "4px 9px", borderRadius: 999, fontSize: 12, fontWeight: 800 }}>{r.price}</span>
       </Photo>
-      <div style={{ padding: 15, display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
+      <div style={{ padding: 28, display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
           <span style={{ fontSize: 11.5, fontWeight: 700, color: c.teal }}>{r.cuisine}</span>
           <span title={`Rico says: ${tico.label}`}><TicoRating score={tico.score} mood={tico.mood} /></span>
@@ -38,13 +38,13 @@ function RestaurantCard({ r }) {
 function BarCard({ b }) {
   const tico = useTicoSpot(b);
   return (
-    <TiltCard style={{ overflow: "hidden", border: `1px solid ${c.line}`, background: c.white, height: "100%", display: "flex", flexDirection: "column" }} radius={18} max={7}>
+    <TiltCard className="catalog-card" style={{ overflow: "hidden", border: `1px solid ${c.line}`, background: c.white, height: "100%", display: "flex", flexDirection: "column" }} radius={18} max={7}>
       <Photo src={barImage(b)} fallback={grad.orchid} alt={b.name} height={240}
         overlay={<div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(11,26,46,.1) 0%, transparent 40%, rgba(11,26,46,.72) 100%)" }} />}>
         {b.happy && <span style={{ position: "absolute", top: 10, left: 10, zIndex: 2, background: c.gold, color: c.ink, padding: "5px 10px", borderRadius: 999, fontSize: 11, fontWeight: 800, display: "inline-flex", alignItems: "center", gap: 4 }}><Clock size={11} />{b.happy}</span>}
         {tico.isPick && <span style={{ position: "absolute", bottom: 10, left: 10, zIndex: 2 }}><TicoPick /></span>}
       </Photo>
-      <div style={{ padding: 15, display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
+      <div style={{ padding: 28, display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
           <span style={{ fontSize: 11.5, fontWeight: 700, color: c.teal }}>{b.type}</span>
           <span title={`Rico says: ${tico.label}`}><TicoRating score={tico.score} mood={tico.mood} /></span>
@@ -113,7 +113,7 @@ export function Restaurants({ go, embedded = false }) {
             <Button variant="ghost" onClick={() => { setRegion("All"); setCollection("all"); }}>Clear filters</Button>
           </div>
         ) : (
-          <div className="restaurant-results-grid mobile-break-grid" style={{ display: "grid", gap: 28, gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,340px),1fr))" }}>
+          <div className="restaurant-results-grid mobile-break-grid catalog-grid" style={{ display: "grid", gap: 28, gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,340px),1fr))" }}>
             {list.map((r, i) => <Reveal key={r.id} delay={(i % 3) * 60}>{mode === "eat" ? <RestaurantCard r={r} /> : <BarCard b={r} />}</Reveal>)}
           </div>
         )}

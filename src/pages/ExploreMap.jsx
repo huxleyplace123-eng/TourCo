@@ -239,12 +239,12 @@ export function ExploreMap({ go, addToTrip, viewActivity }) {
           <p style={{ color: c.stone, fontSize: 15, lineHeight: 1.55, margin: 0 }}>Start with what each coastal hub is known for, then fit the places and locally operated experiences around the route you actually want to travel.</p>
         </div>
 
-        <div className="map-region-grid" style={{ display: "grid", gap: 20, gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))" }}>
+        <div className="map-region-grid catalog-grid" style={{ display: "grid", gap: 20, gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))" }}>
           {REGION_GUIDE.map((r, i) => (
             <div key={r.name} style={{ background: c.white, border: `1px solid ${c.line}`, borderRadius: 20, overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 20px 50px -34px rgba(0,0,0,.7)" }}>
               {/* granular real photo */}
               <div style={{ position: "relative" }}>
-                <Photo src={cdnImage(r.img, 640)} fallback={grad.ocean} alt={r.name} height={168}
+                <Photo src={cdnImage(r.img, 640)} fallback={grad.ocean} alt={r.name} height={240}
                   overlay={<div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(11,26,46,.1) 0%, transparent 35%, rgba(11,26,46,.9) 100%)" }} />} />
                 <span style={{ position: "absolute", top: 12, left: 12, zIndex: 2, background: c.gold, color: c.ink, fontSize: 11, fontWeight: 800, padding: "4px 10px", borderRadius: 999, textTransform: "uppercase", letterSpacing: 0.3 }}>{r.known}</span>
                 <div style={{ position: "absolute", bottom: 11, left: 14, right: 14, zIndex: 2 }}>

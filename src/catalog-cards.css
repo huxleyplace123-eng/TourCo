@@ -1,0 +1,24 @@
+/* Shared public browsing rhythm. Deals retains its approved shorter photo. */
+:root { --catalog-gap:30px; --catalog-radius:22px; --catalog-photo:240px; --catalog-padding:28px; }
+.catalog-grid.catalog-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:var(--catalog-gap)!important; align-items:stretch; }
+.catalog-grid > * { min-width:0; }
+.catalog-card.catalog-card { border-radius:var(--catalog-radius)!important; }
+.public-page .site-section-inner:has(.catalog-grid) { max-width:1232px!important; }
+.blog-index.blog-index { max-width:1280px; padding-inline:24px; }
+.blog-card-grid .blog-card.blog-card { grid-template-columns:minmax(0,1fr); grid-template-rows:var(--catalog-photo) 1fr; border-radius:var(--catalog-radius); }
+.blog-card-grid .blog-card .blog-card-copy { padding:var(--catalog-padding); }
+.blog-card-grid .blog-card .blog-card-copy>strong { display:block; font-size:26px; line-height:1.2; margin-top:14px; }
+.blog-card-grid .blog-card .blog-card-excerpt { display:block; font-size:16px; line-height:1.65; margin-top:14px; }
+.blog-card-grid .blog-card .blog-card-meta { font-size:12px; }
+.blog-card-grid .blog-card .blog-card-link { font-size:14px; padding-top:24px; }
+.blog-card-grid .blog-card .blog-card-meta>span:last-child { display:inline-flex; }
+.package-grid.catalog-grid .package-card { border-radius:var(--catalog-radius)!important; min-height:340px!important; }
+.package-grid.catalog-grid .package-card-copy { padding:var(--catalog-padding)!important; }
+.catalog-grid .insider-overview-card { border-radius:var(--catalog-radius)!important; display:flex; flex-direction:column; align-items:stretch; }
+@media(max-width:680px) {
+  :root { --catalog-gap:24px; --catalog-padding:24px; --catalog-photo:220px; }
+  .catalog-grid.catalog-grid { grid-template-columns:minmax(0,1fr)!important; }
+  .blog-card-grid .blog-card .blog-card-copy>strong { font-size:23px!important; line-height:1.2!important; }
+  .blog-card-grid .blog-card .blog-card-copy { padding:24px!important; }
+  .blog-card-grid .blog-card .blog-card-excerpt { display:block!important; font-size:16px!important; line-height:1.65!important; }
+}

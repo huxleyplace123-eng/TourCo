@@ -1,3 +1,4 @@
+import "./catalog-cards.css";
 import SavedIdeasSync from './portal/SavedIdeasSync.jsx';
 import React, { useEffect, useState, useLayoutEffect } from "react";
 import { ChevronRight } from "lucide-react";

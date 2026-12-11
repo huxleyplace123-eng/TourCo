@@ -14,7 +14,7 @@ import { TicoAvatar, TicoRating, TicoPick, TicoSectionIntro, useTicoBeach } from
 function BeachCard({ b }) {
   const tico = useTicoBeach(b);
   return (
-    <Lift style={{ overflow: "hidden", border: `1px solid ${c.line}`, height: "100%", display: "flex", flexDirection: "column" }} radius={18}>
+    <Lift className="catalog-card" style={{ overflow: "hidden", border: `1px solid ${c.line}`, height: "100%", display: "flex", flexDirection: "column" }} radius={18}>
       <Photo src={beachImage(b)} fallback={grad.reef} alt={b.name} height={240}
         overlay={<div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, transparent 40%, rgba(11,26,46,.75) 100%)" }} />}>
         {tico.isPick && <span style={{ position: "absolute", top: 12, left: 12, zIndex: 2 }}><TicoPick /></span>}
@@ -23,7 +23,7 @@ function BeachCard({ b }) {
           <div style={{ color: "#fff", fontSize: 19, fontWeight: 800, letterSpacing: -0.5, lineHeight: 1.1 }}>{b.name}</div>
         </div>
       </Photo>
-      <div style={{ padding: 15, display: "flex", flexDirection: "column", gap: 8, flex: 1, background: c.white }}>
+      <div style={{ padding: 28, display: "flex", flexDirection: "column", gap: 8, flex: 1, background: c.white }}>
         <div style={{ display: "flex", justifyContent: "flex-end" }}><span title={`Rico says: ${tico.label}`}><TicoRating score={tico.score} mood={tico.mood} /></span></div>
         <p style={{ margin: 0, color: c.stone, fontSize: 15, lineHeight: 1.65, flex: 1 }}>{b.blurb}</p>
         {tico.take && <div style={{ display: "flex", gap: 7, alignItems: "flex-start", background: "rgba(34,211,238,.06)", border: "1px solid rgba(34,211,238,.18)", borderRadius: 10, padding: "8px 10px" }}><TicoAvatar size={18} glow={false} mood={tico.takeMood} animate={false} /><span style={{ fontSize: 12, color: c.charcoal, lineHeight: 1.4, fontStyle: "italic" }}>{tico.take}</span></div>}
@@ -104,11 +104,11 @@ export function Guide({ go, embedded = false }) {
 
       <Section bg={c.sand}>
         <SectionHead eyebrow="Regions" title="Compare Costa Rica regions" accent />
-        <div style={{ display: "grid", gap: 28, gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,340px),1fr))" }}>
+        <div className="catalog-grid" style={{ display: "grid", gap: 28, gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,340px),1fr))" }}>
           {regions.map((r, i) => (
             <Reveal key={r.name} delay={(i % 3) * 70}>
-              <Lift style={{ overflow: "hidden", cursor: "pointer" }} onClick={() => go("activities")}>
-                <Photo src={regionImage(r.name)} fallback={grad[r.gradKey] || grad.ocean} alt={r.name} height={200}
+              <Lift className="catalog-card" style={{ overflow: "hidden", cursor: "pointer" }} onClick={() => go("activities")}>
+                <Photo src={regionImage(r.name)} fallback={grad[r.gradKey] || grad.ocean} alt={r.name} height={240}
                   overlay={<div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, transparent 30%, rgba(8,20,45,.78) 100%)" }} />}>
                   <div style={{ position: "absolute", bottom: 16, left: 16, right: 16, zIndex: 2 }}>
                     <div style={{ display: "inline-flex", alignItems: "center", gap: 5, color: c.gold, fontWeight: 700, fontSize: 12.5 }}>
@@ -132,7 +132,7 @@ export function Guide({ go, embedded = false }) {
             <BeachChip key={t.key} on={beachTag === t.key} onClick={() => setBeachTag(t.key)}>{t.label}</BeachChip>
           ))}
         </div>
-        <div style={{ display: "grid", gap: 28, gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,340px),1fr))" }}>
+        <div className="catalog-grid" style={{ display: "grid", gap: 28, gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,340px),1fr))" }}>
           {shownBeaches.map((b, i) => (
             <Reveal key={b.id} delay={(i % 3) * 60}><BeachCard b={b} /></Reveal>
           ))}

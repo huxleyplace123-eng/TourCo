@@ -67,7 +67,7 @@ export function Deals({ go, embedded = false, section = "deals" }) {
         {active === "free" && (
           <div>
             <div style={{ marginBottom: 22 }}><h2 style={{ color: "#fff", fontSize: 28, margin: 0 }}>Free and low-cost stops</h2><p style={{ color: c.stone, lineHeight: 1.55, margin: "7px 0 0" }}>Good trip memories do not all need another tour booking.</p></div>
-            <div className="mobile-break-grid" style={{ display: "grid", gap: 20, gridTemplateColumns: "repeat(auto-fill,minmax(250px,1fr))" }}>
+            <div className="mobile-break-grid catalog-grid" style={{ display: "grid", gap: 20, gridTemplateColumns: "repeat(auto-fill,minmax(250px,1fr))" }}>
               {freeThings.map((item, index) => <Reveal key={item.id} delay={(index % 3) * 45}><article style={{ background: c.white, borderRadius: 18, overflow: "hidden", border: `1px solid ${c.line}`, height: "100%" }}><div style={{ position: "relative" }}><Photo src={item.photo} fallback={grad.jungle} alt={item.title} height={220} /><span style={{ position: "absolute", top: 10, right: 10, zIndex: 2, background: "#37E36B", color: c.ink, padding: "4px 10px", borderRadius: 999, fontSize: 11.5, fontWeight: 900 }}>{item.cost}</span></div><div style={{ padding: 24 }}><h3 style={{ color: "#fff", fontSize: 17, margin: "0 0 6px" }}>{item.title}</h3><p style={{ color: c.stone, fontSize: 15, lineHeight: 1.65, margin: 0 }}>{item.detail}</p></div></article></Reveal>)}
             </div>
           </div>
@@ -76,7 +76,7 @@ export function Deals({ go, embedded = false, section = "deals" }) {
         {active === "tips" && (
           <div>
             <div style={{ marginBottom: 22 }}><h2 style={{ color: "#fff", fontSize: 28, margin: 0 }}>Practical ways to spend less</h2><p style={{ color: c.stone, lineHeight: 1.55, margin: "7px 0 0" }}>Small choices that can protect more of the budget for the experiences you care about.</p></div>
-            <div className="mobile-break-grid" style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fill,minmax(260px,1fr))" }}>
+            <div className="mobile-break-grid catalog-grid" style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fill,minmax(260px,1fr))" }}>
               {moneyTips.map((item, index) => <Reveal key={item.id} delay={(index % 3) * 45}><article style={{ background: c.surface2, borderRadius: 18, border: `1px solid ${c.line}`, padding: 19, height: "100%", display: "flex", gap: 12 }}><Sun size={19} color={c.gold} style={{ flexShrink: 0, marginTop: 2 }} /><div><h3 style={{ color: "#fff", fontSize: 15.5, margin: "0 0 5px" }}>{item.tip}</h3><p style={{ color: c.stone, fontSize: 15, lineHeight: 1.65, margin: 0 }}>{item.detail}</p></div></article></Reveal>)}
             </div>
           </div>

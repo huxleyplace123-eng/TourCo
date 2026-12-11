@@ -52,7 +52,7 @@ export function Blog({ viewBlogPost, go }) {
         </div>
 
         {featured && <ArticleCard post={featured} onOpen={viewBlogPost} featured />}
-        {remaining.length > 0 && <div className="blog-card-grid">{remaining.map((post) => <ArticleCard key={post.slug} post={post} onOpen={viewBlogPost} />)}</div>}
+        {remaining.length > 0 && <div className="blog-card-grid catalog-grid">{remaining.map((post) => <ArticleCard key={post.slug} post={post} onOpen={viewBlogPost} />)}</div>}
 
         <section className="blog-planning-cta">
           <span className="blog-planning-icon"><Map size={22} /></span>
