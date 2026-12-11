@@ -6,7 +6,7 @@ import { pathFor } from "../routing.js";
 
 const LINKS = [
   ["tico", "Meet Rico"],
-  ["activities", "Activities"],
+  ["activities", "Tours"],
   ["insider", "Guide"],
   ["blog", "Blog"],
   ["map", "Explore Map"],
