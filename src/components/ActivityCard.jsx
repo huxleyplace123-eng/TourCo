@@ -35,7 +35,7 @@ export function ActivityCard({ a, onAdd, onView, inTrip, note, compact = false }
         src={activityImage(a)}
         fallback={gradFor(a.category)}
         alt={a.title}
-        height={172}
+        height={240}
         overlay={<div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(11,26,46,.10) 0%, transparent 30%, rgba(11,26,46,.78) 100%)" }} />}
       >
         <div style={{ position: "absolute", top: 12, left: 12, display: "flex", gap: 6, flexWrap: "wrap", zIndex: 2 }}>
@@ -47,15 +47,15 @@ export function ActivityCard({ a, onAdd, onView, inTrip, note, compact = false }
           {a.private && <Badge bg="rgba(11,26,46,.55)" color={c.orchid} icon={Sparkles}>Private</Badge>}
         </div>
         <span style={{ position: "absolute", bottom: 12, right: 12, zIndex: 2, background: "rgba(34,211,238,.16)", border: "1px solid rgba(34,211,238,.5)", backdropFilter: "blur(6px)", color: "#fff", fontWeight: 800, fontSize: 12.5, padding: "5px 11px", borderRadius: 999, boxShadow: "0 0 18px -4px rgba(34,211,238,.7)" }}>
-          from {money(a.price)}/person
+          {a.priceStatus === "published-rate" ? "From" : "Estimate"} {money(a.price)} / {a.rateUnit || "person"}
         </span>
       </Photo>
 
-      <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
+      <div style={{ padding: 24, display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
           <span style={{ fontSize: 12.5, fontWeight: 700, color: c.teal, letterSpacing: 0.3 }}>{a.category}</span>
         </div>
-        <h3 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: c.charcoal, lineHeight: 1.2 }}>{a.title}</h3>
+        <h3 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: c.charcoal, lineHeight: 1.2 }}>{a.title}</h3>
         <div style={{ display: "flex", gap: 14, color: c.stone, fontSize: 13, fontWeight: 600, flexWrap: "wrap" }}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><MapPin size={13} />{a.region}</span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><Clock size={13} />{a.duration}</span>
@@ -63,6 +63,8 @@ export function ActivityCard({ a, onAdd, onView, inTrip, note, compact = false }
         </div>
         <div style={{ color: c.stone, fontSize: 12.5, lineHeight: 1.4 }}><span style={{ color: c.charcoal, fontWeight: 800 }}>Best for:</span> {a.bestFor?.slice(0, 3).join(" · ")}</div>
 
+        <p style={{ margin: "6px 0", color: c.stone, fontSize: 15, lineHeight: 1.65 }}>{a.desc}</p>
+        {a.taxNote && <small style={{ color: c.teal }}>{a.taxNote}</small>}
         {/* Planning note based on TicoWild's static season and route model. */}
         {!compact && insight && (
           <div title="TicoWild planning note" style={{ display: "inline-flex", alignItems: "center", gap: 6, alignSelf: "flex-start", background: tone.bg, border: `1px solid ${tone.bd}`, color: tone.fg, padding: "5px 10px", borderRadius: 999, fontSize: 11.5, fontWeight: 700 }}>

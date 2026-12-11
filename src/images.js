@@ -60,7 +60,7 @@ const HERO_SLIDES = [
 ];
 const HERO = HERO_SLIDES[0].id;
 
-export const heroSlides = (w = 1900) => HERO_SLIDES.map((s) => ({ src: cdn(s.id, w), label: s.label }));
+export const heroSlides = (w = 1900) => HERO_SLIDES.map((s) => ({ src: s.src || cdn(s.id, w), label: s.label }));
 
 // ── Themed hero slide sets ── vivid, cross-fading backdrops per surface. These
 // are DELIBERATELY different photos from HERO_SLIDES / the Meet Tico hero, so no
@@ -116,11 +116,9 @@ const HERO_SETS = {
   ],
   // Deals — savings on food + drink + nightlife, vivid and tempting.
   deals: [
-    { id: "photo-1551024709-8f23befc6f87", label: "2-for-1 cocktails" },       // colorful cocktails
-    { id: "photo-1436076863939-06870fe779c2", label: "Happy-hour pours" },     // beers at sunset
-    { id: "photo-1541532713592-79a0317b6b77", label: "Group deals, more fun" },// friends toasting
-    { id: "photo-1566417713940-fe7c737a9ef2", label: "Nightlife savings" },    // bar / neon
-    { id: "photo-1559339352-11d035aa65de", label: "Dine for less" },           // seaside restaurant
+    { src: "/images/tours/mangrove-tour.webp", label: "Explore the Damas waterways" },
+    { src: "/images/tours/catamaran-tour.webp", label: "Sail the Manuel Antonio coast" },
+    { src: "/images/tours/atv-tour.webp", label: "Head into the forest" },
   ],
   // Local's Guide — exploring: trails, viewpoints, the map, wildlife.
   guide: [
@@ -136,7 +134,7 @@ const HERO_SETS = {
 // Return a themed slide set as {src,label}[] (falls back to the default heroSlides).
 export const themedSlides = (key, w = 1900) =>
   (HERO_SETS[key] || HERO_SLIDES).map((s) => ({
-    src: cdn(s.id, w),
+    src: s.src || cdn(s.id, w),
     label: s.label,
     mobilePosition: s.mobilePosition || "center",
     desktopPosition: s.desktopPosition || "center",
@@ -168,7 +166,7 @@ const WHY_SCENES = {
   personal: "photo-1533105079780-92b9be482077", // family joy
 };
 
-export const activityImage = (a, w) => cdn(BY_ACTIVITY[a.id] || BY_CATEGORY[a.category] || "photo-1518259102261-b40117eabbc9", w);
+export const activityImage = (a, w) => a.photo || cdn(BY_ACTIVITY[a.id] || BY_CATEGORY[a.category] || "photo-1518259102261-b40117eabbc9", w);
 export const regionImage = (name, w) => cdn(BY_REGION[name] || "photo-1518259102261-b40117eabbc9", w);
 export const packageImage = (id, w = 1000) => cdn(BY_PACKAGE[id] || HERO, w);
 export const personImage = (key, w = 200) => cdn(PEOPLE[key] || PEOPLE.john, w);

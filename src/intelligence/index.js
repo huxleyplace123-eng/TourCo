@@ -17,9 +17,9 @@ export function recommendActivities(profile = {}) {
   const selectedRegions = (profile.regions || []).filter((region) => region && region !== "Not sure yet");
   const scored = activities.filter((a) => {
     const category = a.category || '';
-    if (profile.fears?.includes('water') && /Fishing|Catamaran|Snorkel|Surf|Whale|Rafting/i.test(category)) return false;
-    if (profile.fears?.includes('heights') && /Paragl|Zip/i.test(category)) return false;
-    if (profile.fears?.includes('boats') && /Fishing|Catamaran|Whale|Snorkel/i.test(category)) return false;
+    if (profile.fears?.includes('water') && /Fishing|Catamaran|Snorkel|Surf|Whale|Rafting|Jet Ski|Mangrove|Parasail/i.test(category)) return false;
+    if (profile.fears?.includes('heights') && /Paragl|Parasail|Zip/i.test(category)) return false;
+    if (profile.fears?.includes('boats') && /Fishing|Catamaran|Whale|Snorkel|Jet Ski|Mangrove/i.test(category)) return false;
     return true;
   }).map((a) => {
     let s = a.rating || 0;
@@ -31,8 +31,8 @@ export function recommendActivities(profile = {}) {
     if (profile.vibe === "thrill" && isAdventure) { s += 4; reasons.push("adventure-forward"); }
     if (profile.vibe === "thrill" && a.level === "Easy" && !isAdventure) s -= 2.5;
     if (profile.vibe === "chill" && a.level === "Easy") { s += 3; reasons.push("relaxed"); }
-    if (profile.vibe === "nature" && /Wildlife|Whale|Snorkel|Waterfall/.test(a.category)) { s += 3; reasons.push("wildlife & nature"); }
-    if (profile.vibe === "water" && /Fishing|Catamaran|Snorkel|Surf|Whale|Rafting/.test(a.category)) { s += 3; reasons.push("on the water"); }
+    if (profile.vibe === "nature" && /Wildlife|Whale|Snorkel|Waterfall|Mangrove/.test(a.category)) { s += 3; reasons.push("wildlife & nature"); }
+    if (profile.vibe === "water" && /Fishing|Catamaran|Snorkel|Surf|Whale|Rafting|Jet Ski|Mangrove|Parasail/.test(a.category)) { s += 3; reasons.push("on the water"); }
     if (profile.budget === "low" && a.price < 100) { s += 2; reasons.push("great value"); }
     if (profile.budget === "high" && a.price > 150) { s += 2; reasons.push("premium"); }
     if (selectedRegions.length && selectedRegions.includes(a.region)) { s += 4; reasons.push(`on your ${a.region} stop`); }
@@ -48,9 +48,9 @@ export function recommendActivities(profile = {}) {
     // young kids → drop high-intensity
     if (profile.youngKids && a.level === "High") s -= 4;
     // fears
-    if (profile.fears?.includes("water") && /Fishing|Catamaran|Snorkel|Surf|Whale|Rafting/.test(a.category)) s -= 5;
-    if (profile.fears?.includes("heights") && /Paragl|Zip/.test(a.category)) s -= 5;
-    if (profile.fears?.includes("boats") && /Fishing|Catamaran|Whale|Snorkel/.test(a.category)) s -= 4;
+    if (profile.fears?.includes("water") && /Fishing|Catamaran|Snorkel|Surf|Whale|Rafting|Jet Ski|Mangrove|Parasail/.test(a.category)) s -= 5;
+    if (profile.fears?.includes("heights") && /Paragl|Parasail|Zip/.test(a.category)) s -= 5;
+    if (profile.fears?.includes("boats") && /Fishing|Catamaran|Whale|Snorkel|Jet Ski|Mangrove/.test(a.category)) s -= 4;
 
     // in-season boost
     if (hasMonth) {

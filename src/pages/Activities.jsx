@@ -33,7 +33,7 @@ const COLLECTIONS = [
     icon: Waves,
     accent: c.teal,
     heroId: "a4",
-    activityIds: new Set(["a4", "a5", "a6", "a9"]),
+    activityIds: new Set(["a4", "a5", "a17", "a20", "a6", "a9"]),
   },
   {
     id: "jungle-thrills",
@@ -44,7 +44,7 @@ const COLLECTIONS = [
     icon: Mountain,
     accent: "#67E8A5",
     heroId: "a7",
-    activityIds: new Set(["a3", "a7", "a8", "a10", "a11", "a12"]),
+    activityIds: new Set(["a3", "a18", "a19", "a11", "a7", "a8", "a10", "a12"]),
   },
   {
     id: "signature-days",
@@ -495,7 +495,7 @@ export function Activities({ addToTrip, trip, viewActivity, go, familyLanding = 
         .activity-reset{margin-left:auto;border:0;background:none;color:${c.stone};font-size:12px;font-weight:800;cursor:pointer;padding:7px}
         .activity-catalog{background:${c.sand};padding:16px 0 58px}
         .activity-results-summary{max-width:1180px;margin:0 auto;padding:11px 20px 4px;display:flex;justify-content:space-between;gap:16px;color:${c.stone};font-size:12.5px;font-weight:750}.activity-results-summary span{display:inline-flex;align-items:center;gap:7px}
-        .activity-collection-section{max-width:1180px;margin:0 auto;padding:48px 20px 10px;scroll-margin-top:154px;content-visibility:auto;contain-intrinsic-size:0 650px}
+        .activity-collection-section{max-width:1280px;margin:0 auto;padding:72px 24px 24px;scroll-margin-top:154px;content-visibility:auto;contain-intrinsic-size:0 650px}
         .activity-collection-section+.activity-collection-section{border-top:1px solid rgba(127,166,232,.11)}
         .activity-collection-heading{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;align-items:start;max-width:820px;margin-bottom:20px}
         .activity-collection-mark{width:52px;height:52px;border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--collection-accent);background:color-mix(in srgb,var(--collection-accent) 10%,rgba(19,41,74,.9));border:1px solid color-mix(in srgb,var(--collection-accent) 35%,transparent)}
@@ -503,7 +503,7 @@ export function Activities({ addToTrip, trip, viewActivity, go, familyLanding = 
         .activity-collection-eyebrow{color:var(--collection-accent);font-size:11.5px;text-transform:uppercase;letter-spacing:1.05px;font-weight:900}
         .activity-collection-heading h2{color:#fff;font-size:clamp(27px,3.25vw,38px);line-height:1.04;letter-spacing:-1.05px;margin:6px 0 0;text-wrap:balance}
         .activity-collection-heading p{color:${c.stone};font-size:15px;line-height:1.6;margin:9px 0 0;max-width:660px}
-        .activity-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+        .activity-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;align-items:stretch}
         .activity-empty{max-width:720px;margin:44px auto 10px;padding:40px 24px;text-align:center;border:1px solid ${c.line};border-radius:24px;background:rgba(255,255,255,.035)}
         .activity-empty h2{color:#fff;font-size:28px;margin:14px 0 0}.activity-empty p{color:${c.stone};line-height:1.6;margin:10px auto 22px;max-width:480px}
         @media(max-width:1100px){.activity-filter-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.activity-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -15,7 +15,7 @@ function RestaurantCard({ r }) {
   const tico = useTicoSpot(r);
   return (
     <TiltCard style={{ overflow: "hidden", border: `1px solid ${c.line}`, background: c.white, height: "100%", display: "flex", flexDirection: "column" }} radius={18} max={7}>
-      <Photo src={restaurantImage(r)} fallback={grad.sunset} alt={r.name} height={150}
+      <Photo src={restaurantImage(r)} fallback={grad.sunset} alt={r.name} height={240}
         overlay={<div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(11,26,46,.1) 0%, transparent 40%, rgba(11,26,46,.72) 100%)" }} />}>
         {tico.isPick ? <span style={{ position: "absolute", top: 10, left: 10, zIndex: 2 }}><TicoPick /></span>
           : <span style={{ position: "absolute", top: 10, left: 10, zIndex: 2, ...glass, color: c.gold, padding: "5px 10px", borderRadius: 999, fontSize: 11, fontWeight: 800 }}>{r.best}</span>}
@@ -26,9 +26,9 @@ function RestaurantCard({ r }) {
           <span style={{ fontSize: 11.5, fontWeight: 700, color: c.teal }}>{r.cuisine}</span>
           <span title={`Rico says: ${tico.label}`}><TicoRating score={tico.score} mood={tico.mood} /></span>
         </div>
-        <div style={{ fontSize: 17, fontWeight: 800, color: c.charcoal, lineHeight: 1.15 }}>{r.name}</div>
+        <div style={{ fontSize: 23, fontWeight: 800, color: c.charcoal, lineHeight: 1.15 }}>{r.name}</div>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12.5, color: c.stone, fontWeight: 600 }}><MapPin size={12} />{r.region}</div>
-        <p style={{ margin: "4px 0 0", color: c.stone, fontSize: 13, lineHeight: 1.5, flex: 1 }}>{r.blurb}</p>
+        <p style={{ margin: "4px 0 0", color: c.stone, fontSize: 15, lineHeight: 1.65, flex: 1 }}>{r.blurb}</p>
         {tico.take && <div style={{ display: "flex", gap: 7, alignItems: "flex-start", background: "rgba(34,211,238,.06)", border: "1px solid rgba(34,211,238,.18)", borderRadius: 11, padding: "8px 10px", marginTop: 2 }}><TicoAvatar size={18} glow={false} mood={tico.takeMood} animate={false} /><span style={{ fontSize: 12, lineHeight: 1.4, color: c.charcoal, fontStyle: "italic" }}>{tico.take}</span></div>}
       </div>
     </TiltCard>
@@ -39,7 +39,7 @@ function BarCard({ b }) {
   const tico = useTicoSpot(b);
   return (
     <TiltCard style={{ overflow: "hidden", border: `1px solid ${c.line}`, background: c.white, height: "100%", display: "flex", flexDirection: "column" }} radius={18} max={7}>
-      <Photo src={barImage(b)} fallback={grad.orchid} alt={b.name} height={150}
+      <Photo src={barImage(b)} fallback={grad.orchid} alt={b.name} height={240}
         overlay={<div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(11,26,46,.1) 0%, transparent 40%, rgba(11,26,46,.72) 100%)" }} />}>
         {b.happy && <span style={{ position: "absolute", top: 10, left: 10, zIndex: 2, background: c.gold, color: c.ink, padding: "5px 10px", borderRadius: 999, fontSize: 11, fontWeight: 800, display: "inline-flex", alignItems: "center", gap: 4 }}><Clock size={11} />{b.happy}</span>}
         {tico.isPick && <span style={{ position: "absolute", bottom: 10, left: 10, zIndex: 2 }}><TicoPick /></span>}
@@ -49,9 +49,9 @@ function BarCard({ b }) {
           <span style={{ fontSize: 11.5, fontWeight: 700, color: c.teal }}>{b.type}</span>
           <span title={`Rico says: ${tico.label}`}><TicoRating score={tico.score} mood={tico.mood} /></span>
         </div>
-        <div style={{ fontSize: 17, fontWeight: 800, color: c.charcoal, lineHeight: 1.15 }}>{b.name}</div>
+        <div style={{ fontSize: 23, fontWeight: 800, color: c.charcoal, lineHeight: 1.15 }}>{b.name}</div>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12.5, color: c.stone, fontWeight: 600 }}><MapPin size={12} />{b.region}</div>
-        <p style={{ margin: "4px 0 0", color: c.stone, fontSize: 13, lineHeight: 1.5, flex: 1 }}>{b.blurb}</p>
+        <p style={{ margin: "4px 0 0", color: c.stone, fontSize: 15, lineHeight: 1.65, flex: 1 }}>{b.blurb}</p>
         {tico.take && <div style={{ display: "flex", gap: 7, alignItems: "flex-start", background: "rgba(34,211,238,.06)", border: "1px solid rgba(34,211,238,.18)", borderRadius: 11, padding: "8px 10px", marginTop: 2 }}><TicoAvatar size={18} glow={false} mood={tico.takeMood} animate={false} /><span style={{ fontSize: 12, lineHeight: 1.4, color: c.charcoal, fontStyle: "italic" }}>{tico.take}</span></div>}
       </div>
     </TiltCard>
@@ -113,7 +113,7 @@ export function Restaurants({ go, embedded = false }) {
             <Button variant="ghost" onClick={() => { setRegion("All"); setCollection("all"); }}>Clear filters</Button>
           </div>
         ) : (
-          <div className="restaurant-results-grid mobile-break-grid" style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fill,minmax(250px,1fr))" }}>
+          <div className="restaurant-results-grid mobile-break-grid" style={{ display: "grid", gap: 28, gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,340px),1fr))" }}>
             {list.map((r, i) => <Reveal key={r.id} delay={(i % 3) * 60}>{mode === "eat" ? <RestaurantCard r={r} /> : <BarCard b={r} />}</Reveal>)}
           </div>
         )}

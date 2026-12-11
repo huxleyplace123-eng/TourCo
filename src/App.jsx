@@ -99,7 +99,7 @@ export default function App() {
     const nextPath = pathFor(nextPage, resolvedActiveId);
     if (window.location.pathname !== nextPath) window.history[replace ? "replaceState" : "pushState"]({}, "", nextPath);
   };
-  const go = (p) => navigate(p);
+  const go = (p, id = null) => navigate(p, id);
 
   useEffect(() => {
     const onPopState = () => {
@@ -219,7 +219,7 @@ export default function App() {
       {page === "portal" && <SavedIdeasSync trip={trip} setTrip={setTrip}/>}
       <Nav page={page} go={go} tripCount={trip.length} openTrip={() => go("portal")} />
       <aside aria-label="Catalog information" style={{padding:"12px 20px",background:"#13294a",color:"#d6e5ff",fontSize:13,lineHeight:1.6,textAlign:"center"}}>
-        Planning examples: prices, durations and inclusions are illustrative. We confirm the provider, availability and final terms before any reservation.
+        Published base rates are marked; other prices are planning estimates. We confirm availability, taxes and final terms before any reservation.
       </aside>
 
       {/* keyed wrapper → every page fade-rises in on navigation */}

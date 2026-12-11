@@ -46,16 +46,18 @@ export const SEASONS = {
 // Returns: { tide, idealTime, hours, energy, weatherSensitive, season }
 export function activityContext(a) {
   const cat = a.category;
-  const hours = parseFloat(a.duration) || (/full day/i.test(a.duration) ? 8 : 3);
+  const durationNumbers = String(a.duration || "").match(/\d+(?:\.\d+)?/g)?.map(Number) || [];
+  const durationMax = durationNumbers.length ? Math.max(...durationNumbers) : 0;
+  const hours = /min/i.test(a.duration) ? durationMax / 60 : durationMax || (/full day/i.test(a.duration) ? 8 : 3);
 
-  const tideDependent = /Snorkel|Catamaran|Fishing|Whale|Surf/.test(cat);
+  const tideDependent = /Snorkel|Catamaran|Fishing|Whale|Surf|Mangrove|Jet Ski/.test(cat);
   const morningBest = /Fishing|ATV|Rafting|Zip|Whale|Waterfall|Wildlife.*(?!Night)/.test(cat) && !/Night/.test(cat);
   const isNight = /Night/.test(cat);
   const idealTime = isNight ? "evening" : morningBest ? "morning" : /Catamaran|Honeymoon|Paragl/.test(cat) ? "afternoon" : "morning";
 
   const energy = a.level === "High" ? 3 : a.level === "Moderate" ? 2 : 1;
   // outdoor water/air activities are more weather-sensitive than jungle/transport
-  const weatherSensitive = /Catamaran|Paragl|Snorkel|Whale|Surf|Fishing/.test(cat) ? 0.9
+  const weatherSensitive = /Catamaran|Paragl|Parasail|Snorkel|Whale|Surf|Fishing|Jet Ski/.test(cat) ? 0.9
     : /ATV|Rafting|Zip|Waterfall/.test(cat) ? 0.5 : 0.2;
 
   // which seasonal window (if any) this activity rides

@@ -450,6 +450,20 @@ const CARD_STYLES = `
     }
   }
 
+  .tn-activity-browse-card__media { height: 300px; }
+  .tn-activity-browse-card__body { padding: 28px; }
+  .tn-activity-browse-card__heading { line-height: 1.2; }
+  .tn-activity-browse-card:not(.is-featured) .tn-activity-browse-card__heading { display:block; overflow:visible; }
+  .tn-activity-browse-card__price { font-size: 27px; padding: 13px 16px; }
+  .tn-activity-browse-card__price small { font-size: 12px; }
+  .tour-card-description { color: #c4d3e7; font-size: 16px; line-height: 1.7; margin: 20px 0 14px; }
+  .tour-card-rate-note { font-size: 13px; color: #71e3ef; margin-bottom: 12px; }
+  .tn-activity-browse-card__operator { margin-top:auto; white-space:normal; line-height:1.5; }
+  @media(max-width:600px) {
+    .tn-activity-browse-card__media { height:250px; }
+    .tn-activity-browse-card__body { padding:24px; }
+    .tn-activity-browse-card__price { font-size:24px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .tn-activity-browse-card,
     .tn-activity-browse-card__details {
@@ -499,7 +513,7 @@ export function ActivityBrowseCard({
                     height: "100%",
                     background: featured
                       ? "linear-gradient(180deg, rgba(5,16,30,.08) 18%, rgba(5,16,30,.72) 100%)"
-                      : "linear-gradient(180deg, rgba(5,16,30,.06) 22%, rgba(5,16,30,.78) 100%)",
+                      : "linear-gradient(180deg, rgba(5,16,30,.06) 22%, rgba(5,16,30,.25) 100%)",
                   }}
                 />
               )}
@@ -515,12 +529,12 @@ export function ActivityBrowseCard({
               title="Planning idea; provider and details require confirmation"
             >
               <ShieldCheck size={13} aria-hidden="true" />
-              <span>Planning idea</span>
+              <span>{a.priceStatus === "published-rate" ? "Published rate" : "Planning idea"}</span>
             </span>
           </div>
 
-          <div className="tn-activity-browse-card__price" aria-label={`Planning estimate ${money(a.price)} per person`}>
-            <small>estimate</small> {money(a.price)} <small>/ person</small>
+          <div className="tn-activity-browse-card__price" aria-label={`${a.priceStatus === "published-rate" ? "Published rate" : "Planning estimate"} ${money(a.price)} per ${a.rateUnit || "person"}`}>
+            <small>{a.priceStatus === "published-rate" ? "from" : "estimate"}</small> {money(a.price)} <small>/ {a.rateUnit || "person"}</small>
           </div>
         </div>
 
@@ -534,6 +548,8 @@ export function ActivityBrowseCard({
             {isKidFriendlyCandidate(a) && <span className="tn-activity-browse-card__family"><Heart size={12} aria-hidden="true" />Kid-friendly</span>}
           </div>
 
+          <p className="tour-card-description">{a.desc}</p>
+          <div className="tour-card-rate-note">{a.taxNote || "Planning estimate · final quote required"}</div>
           <div className="tn-activity-browse-card__operator">
             <strong>Current provider, timing and final price are confirmed before payment.</strong>
           </div>

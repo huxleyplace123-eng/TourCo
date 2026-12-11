@@ -1,6 +1,7 @@
 // TourCo data — operators, activities, and packages.
 // Content lifted verbatim from the original build (Dl / de / ac).
 
+import { tourUpdates, additionalTours, reviewedRate } from "./tour-rates.js";
 import { approvedRecords, publishedCatalog } from "./intelligence/publication.js";
 
 // This is the fail-closed publication allowlist. Add an operator only after the
@@ -55,7 +56,8 @@ const activityRecords = [
   catalogStatus: "planning-example",
 }));
 
-const published = publishedCatalog(operatorRecords, activityRecords);
+const reviewedActivities = activityRecords.map(activity => ({ ...activity, ...(tourUpdates[activity.id] || {}) }));
+const published = publishedCatalog(operatorRecords, [...reviewedActivities, ...additionalTours]);
 // Legacy seed records are planning examples, not evidence of real partner vetting.
 // Keep them useful for itinerary planning without exposing invented credentials,
 // ratings, response promises or direct contact details.
@@ -66,6 +68,7 @@ export const operators = published.operators.map(operator => ({
 }));
 export const activities = published.activities.map(activity => ({
   ...activity, catalogStatus: "planning-example", rating: null, reviews: null,
+  priceStatus: reviewedRate(activity) ? "published-rate" : "estimate",
 }));
 
 const packagePublicationStatus = Object.freeze({

@@ -135,13 +135,14 @@ export function Detail({ activeId, go, addToTrip, trip, viewActivity }) {
           <aside className="detail-book-panel" style={{ position: "sticky", top: 92, display: "flex", flexDirection: "column", gap: 16 }}>
             <div style={{ background: c.white, borderRadius: 20, padding: 24, border: "1px solid rgba(255,255,255,.08)", boxShadow: "0 20px 50px -30px rgba(0,0,0,.35)" }}>
               <div style={{ display: "flex", alignItems: "baseline", flexWrap:"wrap", gap: 6 }}>
-                <span style={{ color: c.stone, fontWeight: 700, flexBasis:"100%" }}>Planning estimate from</span>
+                <span style={{ color: c.stone, fontWeight: 700, flexBasis:"100%" }}>{a.priceStatus === "published-rate" ? "Published base rate from" : "Planning estimate from"}</span>
                 <span style={{ fontSize: 32, fontWeight: 800, color: c.charcoal, whiteSpace:"nowrap", flexShrink:0 }}>{money(a.price)}</span>
-                <span style={{ color: c.stone, fontWeight: 600, marginBottom: 6 }}>/ person</span>
+                <span style={{ color: c.stone, fontWeight: 600, marginBottom: 6 }}>/ {a.rateUnit || "person"}</span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 6, color: c.teal, fontWeight: 700, fontSize: 13.5, marginTop: 4 }}>
                 <ShieldCheck size={15} />Final price and availability confirmed first
               </div>
+              {a.rateDetails && <p style={{ color: c.stone, lineHeight: 1.65, fontSize: 14 }}>{a.rateDetails}</p>}
               <Button variant="primary" full size="lg" style={{ marginTop: 18 }} onClick={() => openInquiry({ intent: "activity", activity: a, destination: a.region })}>
                 <MessageCircle size={17} />Check current availability
               </Button>

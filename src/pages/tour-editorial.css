@@ -1,0 +1,25 @@
+.tour-rate-card { background:#13294a; border:1px solid #294260; border-radius:22px; overflow:hidden; height:100%; display:flex; flex-direction:column; }
+.tour-rate-card__body { padding:30px; display:flex; flex-direction:column; flex:1; }
+.tour-rate-card__eyebrow { color:#70dfeb; font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+.tour-rate-card h3 { color:white; font-size:26px; line-height:1.25; letter-spacing:-.03em; margin:12px 0 14px; }
+.tour-rate-card__meta { display:flex; flex-wrap:wrap; gap:18px; color:#b6cbe3; font-size:14px; }
+.tour-rate-card__meta span { display:inline-flex; align-items:center; gap:6px; }
+.tour-rate-card p { color:#c4d3e7; font-size:16px; line-height:1.7; margin:20px 0 24px; }
+.tour-rate-card__price { margin-top:auto; padding-top:24px; border-top:1px solid #35506d; color:white; }
+.tour-rate-card__price strong { font-size:36px; letter-spacing:-.04em; }
+.tour-rate-card__price span,.tour-rate-card__price small { font-size:14px; color:#b6cbe3; }
+.tour-rate-card__price .tour-rate-card__tax { display:block; color:#70dfeb; margin-top:6px; }
+.tour-rate-card__terms { margin:22px 0; color:#c4d3e7; font-size:14px; }
+.tour-rate-card__terms summary { cursor:pointer; padding-block:8px; }
+.tour-rate-card__terms p { font-size:14px; margin:10px 0; }
+.tour-rate-card__link { display:flex; align-items:center; justify-content:space-between; gap:12px; color:white; text-decoration:none; border-top:1px solid #35506d; padding-top:22px; font-size:15px; font-weight:800; }
+.tour-rate-card__link:hover { color:#70dfeb; }
+.insider-overview-card .insider-overview-photo { display:block; width:calc(100% + 56px); max-width:none; height:240px; object-fit:cover; margin:-28px -28px 26px; }
+.insider-overview-card p { max-width:45ch; }
+.insider-overview-card:focus-visible,.tour-rate-card__link:focus-visible { outline:3px solid #22d3ee; outline-offset:4px; }
+@media(max-width:680px) {
+  .tour-rate-card__body { padding:24px; }
+  .tour-rate-card h3 { font-size:23px; }
+  .insider-overview-card .insider-overview-photo { width:calc(100% + 40px); margin:-20px -20px 24px; height:220px; }
+  .deals-card-grid { grid-template-columns:minmax(0,1fr)!important; gap:28px!important; }
+}
