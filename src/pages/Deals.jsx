@@ -18,7 +18,7 @@ const CHAPTERS = [
 function DealCard({ deal, go }) {
   return (
     <article className="tour-rate-card">
-      <Photo src={deal.photo} fallback={grad.sunset} alt={deal.title} height={270} />
+      <Photo src={deal.photo} fallback={grad.sunset} alt={deal.title} height={202.5} />
       <div className="tour-rate-card__body">
         <span className="tour-rate-card__eyebrow">{deal.type}</span>
         <h3>{deal.title}</h3>
